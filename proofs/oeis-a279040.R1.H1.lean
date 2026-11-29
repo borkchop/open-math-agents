@@ -14,4 +14,4 @@ theorem OMA.solution : OMA.R_oeis_a279040_R1.H1 := by
   by_contra h
   have hq3 : q < 523 := by omega
   have hq4 : (503222 - q).Prime := by simpa using hq2
-  interval_cases q <;> norm_num at hq hq4
+  interval_cases q <;> (try norm_num at hq) <;> norm_num at hq4
