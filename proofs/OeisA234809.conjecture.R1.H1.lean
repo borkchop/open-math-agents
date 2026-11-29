@@ -139,6 +139,7 @@ theorem w539 (n : ℕ) (h : 539 < n ∧ (n - 119).Prime) : 0 < OeisA234809.a n :
 end OMA.A234809Finite
 
 open OMA.A234809Finite in
+set_option maxHeartbeats 0 in
 theorem OMA.solution : OMA.R_OeisA234809_conjecture_R1.H1 := by
   intro n hn hN
   interval_cases n <;> first
