@@ -142,40 +142,40 @@ open OMA.A234809Finite in
 theorem OMA.solution : OMA.R_OeisA234809_conjecture_R1.H1 := by
   intro n hn hN
   interval_cases n <;> first
-    | exact w2 _ ⟨by norm_num, by norm_num⟩
-    | exact w4 _ ⟨by norm_num, by norm_num⟩
-    | exact w9 _ ⟨by norm_num, by norm_num⟩
-    | exact w34 _ ⟨by norm_num, by norm_num⟩
-    | exact w75 _ ⟨by norm_num, by norm_num⟩
-    | exact w38 _ ⟨by norm_num, by norm_num⟩
-    | exact w78 _ ⟨by norm_num, by norm_num⟩
-    | exact w99 _ ⟨by norm_num, by norm_num⟩
-    | exact w95 _ ⟨by norm_num, by norm_num⟩
-    | exact w26 _ ⟨by norm_num, by norm_num⟩
-    | exact w54 _ ⟨by norm_num, by norm_num⟩
-    | exact w185 _ ⟨by norm_num, by norm_num⟩
-    | exact w207 _ ⟨by norm_num, by norm_num⟩
-    | exact w12 _ ⟨by norm_num, by norm_num⟩
-    | exact w294 _ ⟨by norm_num, by norm_num⟩
-    | exact w161 _ ⟨by norm_num, by norm_num⟩
-    | exact w93 _ ⟨by norm_num, by norm_num⟩
-    | exact w10 _ ⟨by norm_num, by norm_num⟩
-    | exact w60 _ ⟨by norm_num, by norm_num⟩
-    | exact w25 _ ⟨by norm_num, by norm_num⟩
-    | exact w522 _ ⟨by norm_num, by norm_num⟩
-    | exact w39 _ ⟨by norm_num, by norm_num⟩
-    | exact w98 _ ⟨by norm_num, by norm_num⟩
-    | exact w329 _ ⟨by norm_num, by norm_num⟩
-    | exact w231 _ ⟨by norm_num, by norm_num⟩
-    | exact w42 _ ⟨by norm_num, by norm_num⟩
-    | exact w386 _ ⟨by norm_num, by norm_num⟩
-    | exact w545 _ ⟨by norm_num, by norm_num⟩
-    | exact w494 _ ⟨by norm_num, by norm_num⟩
-    | exact w114 _ ⟨by norm_num, by norm_num⟩
-    | exact w204 _ ⟨by norm_num, by norm_num⟩
-    | exact w72 _ ⟨by norm_num, by norm_num⟩
-    | exact w21 _ ⟨by norm_num, by norm_num⟩
-    | exact w539 _ ⟨by norm_num, by norm_num⟩
-    | exact w45 _ ⟨by norm_num, by norm_num⟩
-    | exact w395 _ ⟨by norm_num, by norm_num⟩
-    | exact w305 _ ⟨by norm_num, by norm_num⟩
+    | (refine w2 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w4 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w9 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w34 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w75 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w38 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w78 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w99 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w95 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w26 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w54 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w185 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w207 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w12 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w294 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w161 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w93 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w10 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w60 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w25 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w522 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w39 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w98 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w329 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w231 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w42 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w386 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w545 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w494 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w114 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w204 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w72 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w21 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w539 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w45 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w395 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
+    | (refine w305 _ ⟨?_, ?_⟩ <;> norm_num <;> done)
