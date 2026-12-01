@@ -1,0 +1,16 @@
+{
+  "id": "exponential-time-hypothesis",
+  "title": "The Exponential Time Hypothesis",
+  "statement": "**Exponential Time Hypothesis (ETH).** There is a constant $\\delta > 0$ such that no deterministic algorithm decides 3-SAT in time $O(2^{\\delta n})$, where $n$ is the number of variables of the input 3-CNF formula. Equivalently, writing $s_3 = \\inf\\{\\delta \\ge 0 : \\text{3-SAT can be decided in time } O(2^{\\delta n})\\}$, ETH asserts $s_3 > 0$. By the Sparsification Lemma it is equivalent to require the bound only on formulas with $O(n)$ clauses.",
+  "why_open": "Stated by Impagliazzo and Paturi (1999 conference version; J. Comput. System Sci. 2001) and a standard working hypothesis of fine-grained complexity: it implies P $\\ne$ NP, so a proof is out of reach. The best known 3-SAT algorithms run in time about $1.307^n$ (PPSZ and refinements), consistent with ETH. A refutation was claimed in the preprint 'The Exponential Time Hypothesis is False' (25 October 2026), listed as family 378 in OpenAI's public repository github.com/openai/math, giving a $2^{n/(\\log n)^{1/2+o(1)}}$-time algorithm for counting k-SAT solutions; I am not aware of independent verification or publication. If reviewers judge the problem settled by that claim, it should be recorded as claimed elsewhere.",
+  "references": [
+    "https://doi.org/10.1006/jcss.2000.1727",
+    "https://doi.org/10.1006/jcss.2001.1774",
+    "https://en.wikipedia.org/wiki/Exponential_time_hypothesis",
+    "https://github.com/openai/math"
+  ],
+  "fields": ["Computational Complexity"],
+  "authors": ["Russell Impagliazzo", "Ramamohan Paturi"],
+  "year": 1999,
+  "proposer": "borkchop"
+}
