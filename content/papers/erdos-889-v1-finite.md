@@ -25,8 +25,9 @@ The proof was built on Left to Solve as a reduction `R1` (by @dk8827) with three
 * A prime $p \le k$ dividing $n + k$ also divides $n + k - p$, which is earlier in the run.
 * A prime $p \gt k$ cannot divide both $n + k$ and an earlier $n + i$, because $0 \lt k - i \lt p$.
 
-If $k^2 \ge n$, two new primes would have product at least $(k+1)^2 \gt n + k$, so there is at most one. Also $v_1(n) \ge 1$ always (`exists_one`). So $v_1(n) = 1$ holds exactly when
+If $k^2 \ge n$, two new primes would have product at least $(k+1)^2 \gt n + k$, so there is at most one. For $n \gt 0$ we also have $v_1(n) \ge 1$ (`exists_one`, which requires $0 \lt n$). So for $n \gt 0$, $v_1(n) = 1$ holds exactly when
 $$\#\{p \text{ prime} : p \mid n + k,\ p \gt k\} \le 1 \quad \text{for every } 1 \le k \text{ with } k^2 \lt n.$$
+The case $n = 0$ is separate: every prime divisor of $0 + k$ already divides the earlier term $0$, so $v(0, k) = 0$ for all $k \ge 1$ and $v_1(0) = 0$. Thus $0$ is not a solution, even though the displayed condition holds vacuously there; the Lean assembly treats $n = 0$ on its own before applying the window lemma.
 
 ## Step 2: odd n (H2)
 
@@ -44,12 +45,12 @@ The remaining small cases, $n \lt 256$, are checked by computation (`bounded_odd
 
 This is the substantial part, proved by @MrSeizy (section `OMA.E889Even`). It shows that no even $n \ge 2^{2^{1000000}}$ has the property (`finite_window`, `exclude_large`).
 
-**First hits are smooth.** Fix a scale $P$. For every prime $p \le P$ not dividing $n$, look at the first multiple of $p$ in $(n, n + P]$, say $n + k$. Then $p$ is a new prime for $n + k$. Since $n + k$ has at most one new prime, every other prime factor of $n + k$ is old, and in particular at most $k \le P$. Distinct primes give distinct first hits. This "two-prime" observation is credited in the file to @rorcores's sibling proof. So there are about $\pi(P)$ hits, each essentially a $P$-smooth number times at most one larger prime power, all inside an interval of length $P$ (`smoothHits`, `card_hits`, `primes_lower`).
+**First hits are smooth.** Fix a scale $P$. For every prime $p \le P$ not dividing $n$, look at the first multiple of $p$ in $(n, n + P]$, say $n + k$. Then $p \le P$ is a new prime for $n + k$. Since $n + k$ has at most one new prime, every other prime factor of $n + k$ is old, hence at most $k \lt p \le P$. So **every hit is $P$-smooth**. Distinct primes give distinct first hits. This "two-prime" observation is credited in the file to @rorcores's sibling proof. So there are about $\pi(P)$ hits, all $P$-smooth and all inside an interval of length $P$ (`smoothHits`, `card_hits`, `primes_lower`).
 
 **Counting the hits.** The proof takes $P = B^{64}$ with $B = 2^t$, where $t \approx \log_2 \log_2 n$. It then disposes of the hits in three groups:
 
 * Hits whose residual cofactor is large are few (`residual_exp_le`, `residual_product`).
-* A prime power above $P$ can occur in at most one hit (`disjoint_giants`, `giant_budget`).
+* A *giant* is a prime $q \le P$ whose full power $q^{v_q(x)}$ in a hit $x$ exceeds $P$. Such a power can occur in at most one hit (`disjoint_giants`, `giant_budget`). This is how a hit can be $P$-smooth and still contain a giant.
 * The remaining hits are, almost all, of the form $c \cdot u^a$: a small coefficient $c$ times a power of a single large base $u$ (`base_single`, `singles_bound`).
 
 **Nearby powers are far apart.** Two such hits $c\,u^a$ and $e\,(u+h)^a$ with small $c, e, h$ cannot both lie in the same short interval (`short_power_gap`). The argument is a polynomial identity. Applying the Euler-type operators $f \mapsto X f' - m f$ (`strip`) to a binomial expansion produces integers $U, V$ with
