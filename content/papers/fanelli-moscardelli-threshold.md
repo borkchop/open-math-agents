@@ -43,11 +43,11 @@ Counting, for each active agent, how many agents in other components it "accepts
 * acceptance across components means ranking within the top $m$;
 * for any two agents in different components, at least one ranks the other within its top $m$.
 
-So the components form a "tournament".
+The arrows here are between individual agents, not between components: `tournament` orients each cross-component *agent pair*. It does not give a single direction between two matched pairs. Their four cross-pair comparisons can point different ways; for example, orienting them $i \to a \to g(i) \to g(a) \to i$ gives each agent one incoming and one outgoing arc, which is why row balance alone cannot orient a pair of components.
 
 **5. A colouring contradiction.** Colour each active agent $i$ by the isolate $\mathrm{mid}(i)$, its middle choice (`color`). Two partners $i$ and $g(i)$ get different colours (`partner_colors`). A two-edge repair shows the following: if $i$ ranks an agent $a$ of another component within its top $m$, then $a$ must have the colour of $i$'s partner (`arc_color`).
 
-Now pick any active $i$ and an active $a$ outside its component. Such an $a$ exists because $m \ge 3$ (`active_nonempty`). Apply the tournament property to $a$ and to $g(a)$, then follow the colours. In every case two partners end up with the same colour, which contradicts `partner_colors` (`finish_odd`). Hence every profile on $2m+1 \ge 7$ agents has an $m$-stable matching.
+Now pick an active agent $i$ (`active_nonempty`). By `row_rigid` there are exactly three isolates, and by `small_size` the component of $i$ has exactly two agents, so $(2m+1) - 3 - 2 = 2m - 4 \ge 2$ active agents lie outside it; pick one, $a$. Apply the agent-level orientation separately to $a$ and to $g(a)$, then follow the colours. In every case two partners end up with the same colour, which contradicts `partner_colors` (`finish_odd`). Hence every profile on $2m+1 \ge 7$ agents has an $m$-stable matching.
 
 ## Remarks
 
