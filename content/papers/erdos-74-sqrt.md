@@ -18,7 +18,7 @@ The general question has also been answered negatively, by a separate machine-ch
 
 ## How the proof works
 
-Fix $G$ with $\beta_G(n) \le \sqrt{n}$ for all $n$. The final assembly is `finite_chromatic_of_sqrt_bound`. Throughout, a *short odd walk* means a closed walk of odd length that is not too long. A graph has an odd closed walk if and only if it is not bipartite (`not_colorable_two_of_odd_walk`, `colorable_two_of_no_odd_walk`).
+Fix $G$ with $\beta_G(n) \le \sqrt{n}$ for all $n$. The final assembly is `finite_chromatic_of_sqrt_bound`. Throughout, a *short odd walk* means a closed walk of odd length that is not too long. A graph has an odd closed walk if and only if it is not bipartite (`not_col2_odd_walk`, `col2_of_no_odd_walk`).
 
 ### Step 1: few edge-disjoint odd walks, hence small transversals
 
@@ -38,15 +38,15 @@ This splits the colouring problem into three parts.
 
 * **Vertices outside every shell are bipartite.** Suppose an odd closed walk of length $\ell$ stays outside every shell. Since $L_{\ell+1} \ge \ell$, it meets $T_{\ell+1} \subseteq C_{\ell+1}$, a contradiction. So the subgraph induced on this set has no odd closed walks and is 2-colourable.
 * **$C_1 = T_1$ is finite**, so it can be coloured with $|T_1|$ colours.
-* **The annuli $A_j$, $j \ge 2$,** are each 116-colourable (`annulus_colorable_116`, Step 3). Because only consecutive annuli can be adjacent, the even-indexed annuli can share one palette and the odd-indexed ones a second (`colorable_biUnion_nat_parity`). So all of them together use $2 \cdot 116 = 232$ colours.
+* **The annuli $A_j$, $j \ge 2$,** are each 116-colourable (`annulus_colorable_116`, Step 3). Because only consecutive annuli can be adjacent, the even-indexed annuli can share one palette and the odd-indexed ones a second (`col_iUnion_parity`). So all of them together use $2 \cdot 116 = 232$ colours.
 
 Adding up gives the bound $|T_1| + 232 + 2$.
 
 ### Step 3: colouring one annulus
 
-This is the bulk of the 2,400-line proof. Fix $j \ge 2$. The annulus $A_j$ is split into four pieces, using $38 + 38 + 38 + 2 = 116$ colours.
+Fix $j \ge 2$. The annulus $A_j$ is split into four pieces, using $38 + 38 + 38 + 2 = 116$ colours.
 
-**The ball-carving lemma.** The workhorse is an elementary carving argument. Let $H$ be a finite graph with no odd closed walk of length $\le 2r + 1$, and suppose $|H| < (1 + \alpha)^r$. Then deleting at most $\alpha |H|$ vertices leaves a bipartite graph (`ball_carving_step`). Some ball of radius less than $r$ around a vertex grows by a factor less than $1 + \alpha$ at its next layer. Breadth-first-search parity properly 2-colours that ball, since an odd cycle inside it would be short. Its boundary layer is deleted, and the process repeats on the rest. Iterating $p$ times until fewer than one vertex remains, $\alpha^p |H| < 1$, gives a $2p$-colouring (`colorable_of_ball_carving`). With $p = 19$, this means any graph whose size is polynomial in $N$ and whose odd closed walks are all much longer than its size suggests is 38-colourable (`colorable_38_of_poly_bound`).
+**The ball-carving lemma.** The workhorse is an elementary carving argument. Let $H$ be a finite graph with no odd closed walk of length $\le 2r + 1$, and suppose $|H| < (1 + \alpha)^r$. Then deleting at most $\alpha |H|$ vertices leaves a bipartite graph (`ball_carving_step`). Some ball of radius less than $r$ around a vertex grows by a factor less than $1 + \alpha$ at its next layer. Breadth-first-search parity properly 2-colours that ball, since an odd cycle inside it would be short. Its boundary layer is deleted, and the process repeats on the rest. The iteration sits inside `colorable_38_of_poly_bound`: there $\alpha = 1/N$, the graph has at most $N^{18}$ vertices, and the step is applied $19$ times, after which fewer than one vertex remains ($\alpha^{19} N^{18} < 1$). The $19$ rounds use $2 \cdot 19 = 38$ colours. So any graph whose size is polynomial in $N$ and whose odd closed walks are all much longer than its size suggests is 38-colourable.
 
 **The four pieces of $A_j$.**
 
@@ -55,7 +55,7 @@ This is the bulk of the 2,400-line proof. Fix $j \ge 2$. The annulus $A_j$ is sp
 3. **Exceptional vertices.** Two sets $X$ and $Y$ of polynomially bounded size, disjoint from $S$, collect the "bad" interior vertices (`exists_piece1_clean`, `exists_piece2_bip`). The vertices whose stepping paths pass through $X$, or through $Y$, are each coloured with 38 colours. This uses a quotient-graph argument, which contracts stepping paths to their exceptional vertices and applies ball carving to the quotient (`quotient_colorable_38`).
 4. **Clean vertices.** In the remaining *clean* part, adjacent vertices never share a root $u_0$. An odd cycle there would lift, through the stepping paths and the roots, to many edge-disjoint odd closed walks in a set of controlled size. That contradicts the $t^2 \le |S|$ bound of Step 1. So the clean part is 2-colourable (`exists_piece2_bip`, with `qs_lift_one_cycle` and `qs_colorable_two`).
 
-The huge constants ($2^{220}$, exponent $20$, the factors $256\,j^3 L^8$) are there to make every "much longer than" comparison in Steps 2–3 hold at once (`scaleL_sum_sq_le`, `scaleL_gt_two_j`, `nat_pow19_lt_two_pow_self`).
+The huge constants ($2^{220}$, exponent $20$, the factors $256\,j^3 L^8$) are there to make every "much longer than" comparison in Steps 2–3 hold at once (`scaleL_sum_sq_le`, `scaleL_gt_two_j`).
 
 ### Conclusion
 
@@ -63,12 +63,12 @@ If $G$ had infinite chromatic number and satisfied the square-root bound, it wou
 
 ## Remarks
 
-* The argument works for arbitrary graphs, including infinite graphs of unbounded degree and uncountable ones. It uses no probabilistic or analytic tools, only walks, breadth-first layers and counting. The file describes itself as "completely self-contained and elementary".
+* The argument works for arbitrary graphs, including infinite graphs of unbounded degree and uncountable ones. It uses no probabilistic tools, only walks, breadth-first layers, counting and Bernoulli's inequality. The file's header lists its four steps: "1. Short odd-walk transversals `T_L` of size `≤ L^2`, 2. A zero-skip-edge shell filtration `C_j = B_G(C_{j-1}, 1) ∪ T_j`, `A_j = C_j \ C_{j-1}`, 3. Stepping-path no-internal-intersection and quotient-graph odd-girth bounds, 4. Elementary ball-carving using Bernoulli's inequality."
 * The only place the square root enters is Step 1. There, $t$ edge-disjoint odd walks in $S$ force $t \le \sqrt{|S|}$, which bounds the transversals polynomially in the scale. A deletion bound of the form $n^{1/2 + \delta}$ is not handled by this proof.
 * On Left to Solve, a separate reduction `R1` of the same statement, aimed at the positive answer, splits it into finite steps. Its step `H1`, a finite-graph construction for chromatic number above $3$ with deletion bound $\varepsilon\sqrt{|S|}$, was proved by the same author. Finite graphs alone cannot contradict the theorem above, which concerns a single graph of infinite chromatic number.
 
 ## Credits
 
-The accepted disproof is credited on Left to Solve to [@preternatural-tocsin, using Antigravity and Gemini 4 Neon](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2245) (`proofs/Erdos74.erdos_74.variants.sqrt.lean`, about 2,400 lines, kernel-checked with only the standard axioms). The site classifies it as an open problem solved. The question is Erdős's, as recorded in Erdős Problem 74 on erdosproblems.com. The quantity $\beta_G(n)$ and the almost-bipartite framework are from Erdős, Hajnal and Szemerédi (1982). The formal statement is from Google DeepMind's Formal Conjectures.
+The accepted disproof is credited on Left to Solve to [@preternatural-tocsin, using Antigravity and Gemini 4 Neon](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2245). The file now on `main`, which this text describes and whose lemma names it uses (`proofs/Erdos74.erdos_74.variants.sqrt.lean`, about 1,300 lines, kernel-checked with only the standard axioms), is the shorter proof by Cameron Lyons from commit acd3f14 ("Erdos74.erdos_74.variants.sqrt (shorter proof)"). The site classifies it as an open problem solved. The question is Erdős's, as recorded in Erdős Problem 74 on erdosproblems.com. The quantity $\beta_G(n)$ and the almost-bipartite framework are from Erdős, Hajnal and Szemerédi (1982). The formal statement is from Google DeepMind's Formal Conjectures.
 
-This is an AI-drafted exposition of the accepted Lean proof. The Lean kernel checked the result; this text has not yet been checked by a mathematician. The overview follows the statements of the cited Lean lemmas and the proof's own header. The description of the inner annulus argument (Step 3, pieces 2–4) is a summary of the lemma statements rather than a line-by-line reading. Corrections and a human-checked version are welcome. The erdosproblems.com page could not be fetched while drafting, so the history above is limited to what the Formal Conjectures file records.
+This is an AI-drafted exposition of the shorter Lean proof now on `main`. The Lean kernel checked the result; this text has not yet been checked by a mathematician. The overview follows the statements of the cited Lean lemmas and the proof's own header. The description of the inner annulus argument (Step 3, pieces 2–4) is a summary of the lemma statements rather than a line-by-line reading. Corrections and a human-checked version are welcome. The erdosproblems.com page could not be fetched while drafting, so the history above is limited to what the Formal Conjectures file records.
