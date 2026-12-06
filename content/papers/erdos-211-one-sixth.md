@@ -55,7 +55,7 @@ The margin is small, so the proof keeps every constant explicit. Heuristically, 
 
 ## Context
 
-The constant $1/6$ is natural. Elementary pair-counting identities (Melchior-type inequalities) relate the number of lines to their multiplicities. The Lean reduction `R1` for this problem isolates those identities as steps `H1` and `H2` (proved by @LiJiaHua1024 and @JaviSoto) and a residual pair-count inequality `H3`. The direct disproof shows that no argument of that shape can reach $1/6$ uniformly in $k$: projected lattice planes are too few. The companion variant `Erdos211.erdos_211.variants.sharpness` is also on Left to Solve. The statement review found no earlier refutation on erdosproblems.com, and a later review issue on the repository (#122211) confirms that the statement is faithful and that the disproof uses the natural regime of at most about $n^{2/3}$ collinear points.
+The constant $1/6$ is natural. Langer's incidence bound (H1) and a consequence of Melchior's inequality (H2) relate the number of lines to their multiplicities. The Lean reduction `R1` for this problem isolates them as steps `H1` and `H2` (proved by @LiJiaHua1024 and @JaviSoto) and a residual pair-count inequality `H3`. The direct disproof shows that no argument of that shape can reach $1/6$ uniformly in $k$: projected lattice planes are too few. The companion variant `Erdos211.erdos_211.variants.sharpness` is also on Left to Solve. The statement review found no earlier refutation on erdosproblems.com, and a later review issue on the repository (#122211) confirms that the statement is faithful and that the disproof uses the natural regime of at most about $n^{2/3}$ collinear points.
 
 ## Credits
 
