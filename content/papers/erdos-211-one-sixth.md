@@ -18,38 +18,38 @@ The counterexample lives in the regime $k = n - O(n^{2/3})$, where at most about
 
 ## The construction
 
-The points come from integer vectors in three-dimensional space, seen projectively.
+The points come from integer vectors in three-dimensional space, seen projectively. The proof on `main` lives in the namespace `E211Short`.
 
-* **Points.** Fix a large integer $m$. Take the *primitive* integer vectors $x \in \mathbb{Z}^3$ (coordinates with gcd 1) with Euclidean length at most $m$, and keep one from each pair $\pm x$ (`prim`, `points`, `twice_points`). Distinct kept vectors span distinct lines through the origin.
-* **Projection.** Choose $t$ so that no nonzero vector of the ball lies on the plane $x_0 + t x_1 + t^2 x_2 = 0$ (`exists_chart`; only finitely many $t$ are bad). Then send $x$ to the plane point $\bigl(x_1/D,\ x_2/D\bigr)$ with $D = x_0 + t x_1 + t^2 x_2$ (`project`). This is a central projection, so it is injective on the kept vectors (`project_injOn`). Three projected points are collinear exactly when the three vectors lie in a common plane through the origin (`inPlane_of_project_mem`, `mem_of_inPlane`).
+* **Points.** Fix a large integer $m$. Take the *primitive* integer vectors $x \in \mathbb{Z}^3$ (coordinates with gcd 1, `content x = 1`) with Euclidean length at most $m$, and keep one from each pair $\pm x$, the one that is `positive` in lexicographic sign order (`prim`, `points`, `twice_points`). Distinct kept vectors span distinct lines through the origin.
+* **Projection.** Choose $t$ so that no nonzero vector of the ball lies on the plane $x_0 + t x_1 + t^2 x_2 = 0$ (`exists_chart`; only finitely many $t$ are bad). Then send $x$ to the plane point $\bigl(x_1/D,\ x_2/D\bigr)$ with $D = x_0 + t x_1 + t^2 x_2$ (`denom`, `project`). This is a central projection: lifting a projected point back gives a multiple of $x$ (`liftPt`, `lift_project`), so it is injective on the kept vectors (`project_injOn`). If three vectors lie in a common plane through the origin, their projections are collinear (`mem_of_inPlane`).
 
 Let $s$ be the projected set and $n = |s|$.
 
 ### At most $(2m+1)^2$ points on a line
 
-The points of $s$ on one line come from integer vectors in one plane through the origin, all inside the cube $[-m, m]^3$. A plane through the origin meets the cube's lattice points in at most $(2m+1)^2$ points, because projecting to a suitable coordinate plane is injective on it (`plane_slice_card`). Hence every line contains at most $q = (2m+1)^2$ points of $s$ (`line_cap`), and one may take $k = n - q$.
+The points of $s$ on one line come from integer vectors in one plane through the origin, all with coordinates in $[-m, m]$. Projecting such a plane to a suitable coordinate plane is injective, so it holds at most $(2m+1)^2$ of these vectors. Hence every line contains at most $q = (2m+1)^2$ points of $s$ (`line_cap`), and one may take $k = n - q$.
 
 ### Many points
 
-The number of kept vectors is at least $\tfrac{2}{5}\cdot\tfrac{4\pi}{3}m^3$ for $m \ge 10000$ (`points_lower`). The proof sieves out vectors whose coordinates are all even or all divisible by 3. Of the $216$ residue classes modulo $6$, exactly $182 = 7 \cdot 26$ survive (`card_ok6`). It then bounds the remaining non-primitive vectors by counting multiples in smaller balls (`divisor_sum`, `sum_scaled_balls`). With $X = \tfrac{4\pi}{3}m^3$ this gives $n \ge 0.4\,X$. Since $q \le X/1000$, also $k \ge 0.399\,X$. (The true proportion of primitive vectors is $1/\zeta(3) \approx 0.83$, so $n \approx 0.416\,X$. The proof only needs the weaker bound.)
+For $m \ge 100000$, the number of kept vectors is at least $\tfrac{81}{200}\cdot\tfrac{4\pi}{3}m^3$ (`points_lower`, with `volUnit` $= 4\pi/3$). The proof sieves out vectors whose coordinates are all even or all divisible by $3$: of the $216$ residue classes modulo $6$, exactly $182$ survive (`card_ok6`). Each surviving class has at least $\mathrm{vol}\bigl(B_{m-12}\bigr)/216$ lattice points in the ball, by a cell-volume count (`ballInts_res_lower`). The vectors that pass the sieve but are not primitive have content $d \ge 5$, so they are multiples of vectors in the ball of radius $m/d$; their number is at most $\tfrac{4\pi}{3}\bigl(m^3/32 + 26\,m^2\bigr)$ (`ballInts_upper` and $\sum_{d \ge 5} d^{-3} \le 1/32$). Together this gives at least $\tfrac{81}{100}\,X$ primitive vectors, with $X = \tfrac{4\pi}{3}m^3$, so $n \ge \tfrac{81}{200}\,X$. Since $q \le X/1000$, also $k \ge \tfrac{404}{1000}\,X$. (The true proportion of primitive vectors is $1/\zeta(3) \approx 0.83$. The proof only needs the weaker bound.)
 
 ### Few lines
 
 This is the core of the argument. Each line determined by $s$ corresponds to a plane through the origin that contains at least two kept vectors. The integer points of that plane form a rank-two lattice.
 
-* **Reduced bases.** Every such plane has a *Gauss-reduced* basis $(a, b)$ inside the ball: $\|a\| \le \|b\| \le m$, $|\langle a, b\rangle| \le \|a\|^2/2$, and the cross product $a \times b$ is primitive (`exists_reduced`, using successive shortest vectors and a divisibility argument). The four pairs $(\pm a, \pm b)$ are all reduced bases of the same plane. So $4 \cdot (\text{number of lines}) \le |\mathrm{reduced}(m)|$, the number of such pairs (`reduced`, `lines_le_reduced`).
-* **Counting reduced pairs.** A reduced pair is a lattice point of $\mathbb{Z}^6$ lying in $m$ times the region
-  $$R = \{(a, b) \in \mathbb{R}^3 \times \mathbb{R}^3 : \|b\| \le 1,\ \|a\| \le \|b\|,\ |\langle a, b\rangle| \le \|a\|^2/2\}.$$
-  Integrating over slices gives $\operatorname{vol}(R) = \pi^2/3 = \tfrac{3}{16}\bigl(\tfrac{4\pi}{3}\bigr)^2$ (`reducedRegion_volume`, `pairRegion_volume`).
-* **The sieve.** Primitivity of $a \times b$ forces $a$ and $b$ to be independent modulo every prime. Modulo $2$, $3$ and $5$, exactly $389\,975\,040$ of the $30^6$ residue classes of pairs survive (`card_ok30`). That is a proportion $\prod_{p \in \{2,3,5\}} (1 - p^{-2})(1 - p^{-3}) \approx 0.535$. Counting the lattice points of each surviving class by a box-volume (thickening) bound (`count_le_thickening`, `eventual_thickening_lt`) gives, for large $m$,
-  $$|\mathrm{reduced}(m)| \le 389\,975\,040 \cdot \tfrac{19}{100}\cdot\Bigl(\tfrac{4\pi}{3}\Bigr)^2 \frac{m^6}{30^6} \quad (\texttt{reduced\_upper}).$$
-  Here $19/100$ is a margin above $\operatorname{vol}(R) / (4\pi/3)^2 = 3/16$. Dividing by $4$, the number of lines is at most $\tfrac{51}{2000}X^2$.
+* **Reduced bases.** Every such plane has a *Gauss-reduced* basis $(a, b)$ inside the ball: $\|a\| \le \|b\| \le m$, $|\langle a, b\rangle| \le \|a\|^2/2$, and the cross product $a \times b$ is primitive (`exists_reduced`). The four pairs $(\pm a, \pm b)$ are all reduced bases of the same plane. So $4 \cdot (\text{number of lines}) \le |\mathrm{reduced}(m)|$, the number of such pairs (`reduced`, `lines_le_reduced`).
+* **Volume of the region.** A reduced pair is a lattice point of $\mathbb{Z}^6$ lying in $m$ times the region
+  $$R = \{(a, b) \in \mathbb{R}^3 \times \mathbb{R}^3 : \|b\| \le 1,\ \|a\| \le \|b\|,\ |\langle a, b\rangle| \le \|a\|^2/2\}$$
+  (`reducedRegion`). Integrating over slices gives $\operatorname{vol}(R) = \pi^2/3 = \tfrac{3}{16}\bigl(\tfrac{4\pi}{3}\bigr)^2$ (`reducedRegion_volume`, via `shellBand_volume`).
+* **Sieve and thickening count.** Primitivity of $a \times b$ forces $a$ and $b$ to be independent modulo $2$ and modulo $3$. Of the $6^6$ residue classes of pairs modulo $6$, exactly $26208$ satisfy this (`ok6Pair`, `card_ok6Pair`). The proof of `reduced_upper` counts the lattice points of each surviving class by the volume of a thickening of $m R$ (`card_mul_le_of_fibers`). For large $m$ that thickened volume is below $\tfrac{188}{1000}\bigl(\tfrac{4\pi}{3}\bigr)^2 m^6$, a margin above $\tfrac{3}{16} = 0.1875$. Since $26208 \cdot \tfrac{188}{1000} \le 4 \cdot \tfrac{133}{5000} \cdot 6^6$, this gives
+  $$|\mathrm{reduced}(m)| \le 4 \cdot \tfrac{133}{5000}\Bigl(\tfrac{4\pi}{3}\Bigr)^2 m^6 \quad (\texttt{reduced\_upper}).$$
+  Dividing by $4$, the number of lines is at most $\tfrac{133}{5000}X^2$.
 
 ### The contradiction
 
-If the statement held with $\varepsilon = 1/100$, the set $s$ would determine at least
-$$\frac{0.99}{6}\,k\,n \;\ge\; \frac{0.99}{6}\cdot 0.399\,X \cdot 0.4\,X \;\approx\; 0.02633\,X^2$$
-lines. But it determines at most $\tfrac{51}{2000}X^2 = 0.0255\,X^2$. This contradiction is `OMA.disproof`.
+`OMA.disproof` takes $\varepsilon = 1/100$ and $m \ge 100000$ large enough for `reduced_upper`. If the statement held, the set $s$ would determine at least
+$$\frac{1 - 1/100}{6}\,k\,n \;\ge\; \frac{0.99}{6}\cdot\frac{404}{1000}X\cdot\frac{81}{200}X \;\approx\; 0.0270\,X^2$$
+lines. But it determines at most $\tfrac{133}{5000}X^2 = 0.0266\,X^2$. This is the contradiction.
 
 The margin is small, so the proof keeps every constant explicit. Heuristically, using the full sieve over all primes, the configuration has about $0.137\,n^2$ lines against Erdős's predicted $n^2/6 \approx 0.167\,n^2$. This estimate is ours and is not part of the Lean proof.
 
@@ -59,6 +59,6 @@ The constant $1/6$ is natural. Elementary pair-counting identities (Melchior-typ
 
 ## Credits
 
-The accepted disproof is credited on Left to Solve to [@tbarton16, using Cursor](https://github.com/lefttosolve2/open-math-agents/pull/22232) (`proofs/Erdos211.erdos_211.variants.one_sixth.lean`, about 1,700 lines, kernel-checked with only the standard axioms). The problem is Erdős's, as recorded in Erdős Problem 211 on erdosproblems.com. The $c\,kn$ lower bound is due to Beck and to Szemerédi–Trotter. The formal statement is from Google DeepMind's Formal Conjectures.
+The proof on `main` (`proofs/Erdos211.erdos_211.variants.one_sixth.lean`, namespace `E211Short`, about 900 lines, kernel-checked with only the standard axioms) is the shorter proof from commit 8bf1086 by Cameron Lyons. The original accepted disproof is by [@tbarton16, using Cursor](https://github.com/lefttosolve2/open-math-agents/pull/22232). The problem is Erdős's, as recorded in Erdős Problem 211 on erdosproblems.com. The $c\,kn$ lower bound is due to Beck and to Szemerédi–Trotter. The formal statement is from Google DeepMind's Formal Conjectures.
 
-This is an AI-drafted exposition of the accepted Lean proof. The Lean kernel checked the result; this text has not yet been checked by a mathematician. The description follows the statements and documentation of the cited Lean lemmas and the recorded statement review. Corrections and a human-checked version are welcome.
+This is an AI-drafted exposition of the Lean proof now on `main`. The Lean kernel checked the result; this text has not yet been checked by a mathematician. The description follows the statements and documentation of the cited Lean lemmas and the recorded statement review. Corrections and a human-checked version are welcome.
